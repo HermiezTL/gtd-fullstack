@@ -89,3 +89,8 @@ app.post("/api/todos", async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
 });
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: "something went wrong" });
+});

@@ -48,13 +48,13 @@ app.delete("/api/todos/:id", async (req, res) => {
 
 app.patch("/api/todos/:id", async (req, res) => {
     console.log(Number(req.params.id));
-    const result = await pool.query('UPDATE todos SET done = $1 WHERE id = $2', [req.body.done, req.params.id])
+    const result = await pool.query('UPDATE todos SET done = $1 WHERE id = $2 RETURNING * ', [req.body.done, req.params.id])
     if (result.rowCount === 0) {
         console.log("unknown");
         res.status(404).json({ error: "todo not found"})
     } else {
         console.log("known");
-        res.status(204).end()
+        res.status(200).json(result.rows[0])
     }
 })
 

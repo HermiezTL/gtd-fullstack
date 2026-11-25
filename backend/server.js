@@ -34,7 +34,10 @@ app.listen(port, () => {
 
 
 app.delete("/api/todos/:id", async (req, res) => {
-    console.log(Number(req.params.id));
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) ){
+        return res.status(400).json({error: "id must be an integer"})
+    }
     const result = await pool.query('DELETE FROM todos WHERE id = $1', [req.params.id])
 
     if (result.rowCount === 0) {
@@ -48,6 +51,14 @@ app.delete("/api/todos/:id", async (req, res) => {
 
 app.patch("/api/todos/:id", async (req, res) => {
     console.log(Number(req.params.id));
+    const done = req.body.done;
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) ){
+        return res.status(400).json({error: "id must be an integer"})
+    }
+    if (typeof done !== "boolean") {
+        return res.status(400).json({ error: "done must be a boolean" });
+    }
     const result = await pool.query('UPDATE todos SET done = $1 WHERE id = $2 RETURNING * ', [req.body.done, req.params.id])
     if (result.rowCount === 0) {
         console.log("unknown");
@@ -56,6 +67,7 @@ app.patch("/api/todos/:id", async (req, res) => {
         console.log("known");
         res.status(200).json(result.rows[0])
     }
+
 })
 
 
@@ -68,6 +80,9 @@ app.get("/api/todos", async (req, res) => {
 
 app.post("/api/todos", async (req, res) => {
     const name = req.body.name;
+    if (!name || name.trim() === "") {
+        return res.status(400).json({ error: "name is required" });
+    }
     const result = await pool.query(
         'INSERT INTO todos (name) VALUES ($1) RETURNING *',
         [name]

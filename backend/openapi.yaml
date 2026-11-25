@@ -14,6 +14,8 @@ paths:
       responses:
         "201":
           description: Adds the todo to the list
+        "400":
+          description: name is required
       requestBody:
         content:
           application/json:
@@ -32,4 +34,28 @@ paths:
           description: Todo deleted
         "404":
           description: The dodo is missing
+        "400":
+          description: id must be an integer
+    patch:
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer }
+      summary: Switch the check box from true to false, or false to true
+      responses:
+        "200":
+          description: Everything is ok and info comes aswell
+        "404":
+          description: todo not found
+        "400":
+          description: done must be a boolean, or id must be an integer
+      requestBody:
+        content:
+          application/json:
+            example:
+              done: true
 
+
+          
+          

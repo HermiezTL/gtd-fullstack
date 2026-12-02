@@ -41,6 +41,13 @@ cd gtd-fullstack
 claude
 # 4. Skriv /start
 ```
+## Slik kjører du
+
+```bash
+docker compose up --build
+# Åpne http://127.0.0.1:3000/
+```
+
 
 ## Oppdater fra malen
 

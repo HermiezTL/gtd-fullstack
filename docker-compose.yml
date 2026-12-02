@@ -37,6 +37,17 @@ services:
       - "8080:8080"
     depends_on:
       - db
-
+  api:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/frontend:ro
+    environment:
+      DATABASE_URL: postgres://gtd:gtd@db:5432/gtd
+      PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy
 volumes:
   dbdata:

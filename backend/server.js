@@ -22,7 +22,7 @@ const frontendDir = path.join(import.meta.dirname, '..', 'frontend/');
 
 app.use(express.json())
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapiDoc));
-const port = 3000;
+const port = process.env.PORT;
 
 app.use(express.static(frontendDir))
 
